@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>linaPoshWear | Luxury Fashion & Style</title>
+  <meta name="description" content="Discover linaPoshWear – curated luxury fashion for the modern woman. Shop exquisite dresses, tops, outerwear, and more.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+</head>
+<body>
+
+  <!-- ===== ANNOUNCEMENT BAR ===== -->
+  <div class="announcement-bar">
+    <span class="announcement-text">✨ Free shipping on orders over ₵500 • Use code: POSH15 for 15% off ✨</span>
+    <button class="announcement-close" aria-label="Close announcement">&times;</button>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-top">
+      <div class="header-left">
+        <button class="mobile-menu-btn" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <a href="/" class="logo">lina<span>Posh</span>Wear</a>
+      </div>
+
+      <div class="header-center">
+        <div class="header-search">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search the collection..." onfocus="this.blur(); document.querySelector('.search-btn').click();">
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button class="icon-btn search-btn" aria-label="Search">
+          <i class="fas fa-search"></i>
+        </button>
+        <a href="#" class="icon-btn" aria-label="Wishlist">
+          <i class="far fa-heart"></i>
+        </a>
+        <a href="#" class="icon-btn" aria-label="Account">
+          <i class="far fa-user"></i>
+        </a>
+        <button class="icon-btn cart-btn" aria-label="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li>
+          <a href="#" class="active" data-category="all">New In</a>
+          <div class="mega-menu">
+            <div class="mega-menu-column">
+              <h4>Categories</h4>
+              <a href="#" data-category="dresses">Dresses</a>
+              <a href="#" data-category="tops">Tops</a>
+              <a href="#" data-category="bottoms">Bottoms</a>
+              <a href="#" data-category="outerwear">Outerwear</a>
+              <a href="#" data-category="blazers">Blazers</a>
+              <a href="#" data-category="lingerie">Lingerie</a>
+            </div>
+            <div class="mega-menu-column">
+              <h4>Trending</h4>
+              <a href="#" data-category="all">Best Sellers</a>
+              <a href="#" data-category="all">New Arrivals</a>
+              <a href="#" data-category="all">Sale</a>
+            </div>
+            <div class="mega-menu-column">
+              <h4>Collections</h4>
+              <a href="#" data-category="dresses">Evening Edit</a>
+              <a href="#" data-category="outerwear">Winter Layers</a>
+              <a href="#" data-category="tops">Office Chic</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="#" data-category="dresses">Dresses</a></li>
+        <li><a href="#" data-category="tops">Tops</a></li>
+        <li><a href="#" data-category="bottoms">Bottoms</a></li>
+        <li><a href="#" data-category="outerwear">Outerwear</a></li>
+        <li><a href="#" data-category="blazers">Blazers</a></li>
+        <li><a href="#" style="color:var(--primary);">Sale</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== MOBILE NAV ===== -->
+  <div class="mobile-nav-overlay"></div>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <div class="mobile-nav-header">
+      <span class="mobile-nav-logo">lina<span style="color:var(--accent-gold)">Posh</span>Wear</span>
+      <button class="mobile-nav-close" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="#" data-category="all">New In</a></li>
+      <li><a href="#" data-category="dresses">Dresses</a></li>
+      <li><a href="#" data-category="tops">Tops</a></li>
+      <li><a href="#" data-category="bottoms">Bottoms</a></li>
+      <li><a href="#" data-category="outerwear">Outerwear</a></li>
+      <li><a href="#" data-category="blazers">Blazers</a></li>
+      <li><a href="#" data-category="lingerie">Lingerie</a></li>
+      <li><a href="#" style="color:var(--primary);font-weight:700;">Sale</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="hero-slider">
+      <div class="hero-slide active">
+        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1600" alt="New Collection" class="slide-bg" loading="lazy">
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <span class="slide-tag">New Collection</span>
+          <h1>Elegance Redefined</h1>
+          <p>Discover our latest arrival of curated luxury pieces designed for the modern woman who demands sophistication.</p>
+          <a href="#" class="btn btn-primary" data-category="all">
+            Shop Now <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+      <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600" alt="Seasonal Sale" class="slide-bg" loading="lazy">
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <span class="slide-tag">Seasonal Sale</span>
+          <h1>Up to 40% Off</h1>
+          <p>Elevate your wardrobe with timeless pieces from our exclusive sale collection. Limited time only.</p>
+          <a href="#" class="btn btn-accent" data-category="all">
+            Shop Sale <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+      <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1600" alt="Accessories" class="slide-bg" loading="lazy">
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <span class="slide-tag">Luxury Edit</span>
+          <h1>Complete Your Look</h1>
+          <p>From statement outerwear to essential basics, find everything you need to express your unique style.</p>
+          <a href="#" class="btn btn-primary" data-category="all">
+            Explore Now <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-indicators">
+      <span class="active"></span>
+      <span></span>
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES STRIP ===== -->
+  <div class="features-strip">
+    <div class="features-grid">
+      <div class="feature-item">
+        <i class="fas fa-truck"></i>
+        <h4>Free Shipping</h4>
+        <p>On orders over ₵500</p>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-undo"></i>
+        <h4>Easy Returns</h4>
+        <p>30-day return policy</p>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-shield"></i>
+        <h4>Secure Checkout</h4>
+        <p>100% secure payment</p>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-gem"></i>
+        <h4>Premium Quality</h4>
+        <p>Curated luxury pieces</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FEATURED PRODUCTS ===== -->
+  <section class="section featured-section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Curated Collection</span>
+        <h2 class="section-title">Featured Pieces</h2>
+        <p class="section-subtitle">Handpicked essentials to elevate your everyday elegance</p>
+        <p class="product-count" style="margin-top:10px;font-size:0.85rem;color:var(--dark-light)"></p>
+      </div>
+
+      <!-- Category Tabs -->
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:25px;">
+        <button class="btn btn-sm category-tab active" data-category="all" onclick="filterProducts('all')">All</button>
+        <button class="btn btn-sm category-tab" data-category="dresses" onclick="filterProducts('dresses')">Dresses</button>
+        <button class="btn btn-sm category-tab" data-category="tops" onclick="filterProducts('tops')">Tops</button>
+        <button class="btn btn-sm category-tab" data-category="bottoms" onclick="filterProducts('bottoms')">Bottoms</button>
+        <button class="btn btn-sm category-tab" data-category="outerwear" onclick="filterProducts('outerwear')">Outerwear</button>
+        <button class="btn btn-sm category-tab" data-category="blazers" onclick="filterProducts('blazers')">Blazers</button>
+      </div>
+
+      <!-- Sort Controls -->
+      <div style="display:flex;justify-content:flex-end;margin-bottom:20px;">
+        <div class="sort-controls">
+          <label for="sortSelect">Sort by:</label>
+          <select id="sortSelect" onchange="sortProducts(this.value)">
+            <option value="featured">Featured</option>
+            <option value="newest">Newest</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid"></div>
+
+      <div style="text-align:center;margin-top:40px;">
+        <a href="#" class="btn btn-outline" data-category="all">View All Products <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORY BANNER ===== -->
+  <section class="banner-section">
+    <div class="banner">
+      <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1600" alt="Luxury Collection" loading="lazy">
+      <div class="banner-overlay"></div>
+      <div class="banner-content">
+        <span class="slide-tag" style="display:inline-block;background:var(--accent-gold);color:var(--dark);padding:5px 16px;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;border-radius:var(--radius-sm);margin-bottom:20px;">Premium Edit</span>
+        <h2>The Art of Modern Luxury</h2>
+        <p>Each piece is thoughtfully selected to bring you unparalleled quality, timeless design, and effortless sophistication. Elevate your wardrobe with linaPoshWear.</p>
+        <a href="#" class="btn btn-primary" data-category="all">Explore Collection <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SHOP BY CATEGORY ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Categories</span>
+        <h2>Shop by Category</h2>
+        <p class="section-subtitle">Find your perfect style from our curated collections</p>
+      </div>
+      <div class="category-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== COUNTDOWN SALE ===== -->
+  <section class="countdown-section">
+    <div class="container">
+      <h2>⚡ Flash Sale Ends Soon</h2>
+      <p>Up to 40% off on selected luxury pieces. Don't miss out on these exclusive deals.</p>
+      <div class="countdown-timer">
+        <div class="countdown-item">
+          <span class="countdown-number" id="countdownDays">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="countdownHours">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="countdownMinutes">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="countdownSeconds">00</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+      <a href="#" class="btn btn-accent" style="margin-top:30px;" data-category="all">Shop the Sale <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter-section">
+    <div class="container">
+      <h2>Join the linaPoshWear Circle</h2>
+      <p>Subscribe for exclusive access to new arrivals, private sales, and styling inspiration.</p>
+      <form class="newsletter-form" novalidate>
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="newsletter-social">
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">lina<span>Posh</span>Wear</div>
+        <p>Curating luxury fashion for the woman who demands elegance, quality, and timeless style. Every piece tells a story.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#" data-category="dresses">Dresses</a>
+        <a href="#" data-category="tops">Tops</a>
+        <a href="#" data-category="bottoms">Bottoms</a>
+        <a href="#" data-category="outerwear">Outerwear</a>
+        <a href="#" data-category="blazers">Blazers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <a href="#">Shipping & Delivery</a>
+        <a href="#">Returns & Exchanges</a>
+        <a href="#">Size Guide</a>
+        <a href="#">FAQ</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="#">Our Story</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Affiliates</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 linaPoshWear. All rights reserved.</span>
+      <div class="payment-icons">
+        <i class="fab fa-cc-visa"></i>
+        <i class="fab fa-cc-mastercard"></i>
+        <i class="fab fa-cc-amex"></i>
+        <i class="fab fa-cc-paypal"></i>
+        <i class="fab fa-cc-apple-pay"></i>
+        <i class="fab fa-cc-stripe"></i>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SEARCH OVERLAY ===== -->
+  <div class="search-overlay" role="dialog" aria-label="Search">
+    <button class="search-close" aria-label="Close search">&times;</button>
+    <div class="search-overlay-content">
+      <div class="search-input-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search for products..." autocomplete="off">
+      </div>
+      <div class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT MODAL ===== -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal">
+      <button class="modal-close">&times;</button>
+      <div class="product-detail"></div>
+    </div>
+  </div>
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div class="cart-overlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(45,45,45,0.5);z-index:3500;display:none;backdrop-filter:blur(5px);"></div>
+  <div class="cart-sidebar" role="dialog" aria-label="Shopping cart">
+    <div class="cart-sidebar-header">
+      <h3>Shopping Bag</h3>
+      <button class="cart-close" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items-list">
+      <div class="cart-empty">
+        <i class="fas fa-shopping-bag"></i>
+        <h4>Your bag is empty</h4>
+        <p>Discover the latest styles and add your favorites!</p>
+        <button class="btn btn-primary btn-sm" onclick="closeCart()">Continue Shopping</button>
+      </div>
+    </div>
+    <div class="cart-sidebar-footer" style="display:none;">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <span class="total-price">₵0.00</span>
+      </div>
+      <p style="font-size:0.75rem;color:var(--dark-light);margin-bottom:15px;">Free shipping on orders over ₵500</p>
+      <button class="checkout-btn" onclick="showToast('Checkout coming soon!', 'success')">Checkout <i class="fas fa-arrow-right"></i></button>
+      <button class="continue-shopping-btn" onclick="closeCart()">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- ===== OFFER POPUP ===== -->
+  <div class="offer-popup">
+    <button class="offer-close">&times;</button>
+    <h4>🎉 Welcome!</h4>
+    <p>Get <strong>15% off</strong> your first order</p>
+    <p style="margin-top:8px;font-size:0.75rem;">Use code:</p>
+    <span class="offer-code">POSH15</span>
+  </div>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div class="toast-container"></div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Filter products by category
+    function filterProducts(category) {
+      // Update tab buttons
+      document.querySelectorAll('.category-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.category === category);
+      });
+      
+      // Get the sort from the dropdown if it exists
+      const sortSelect = document.getElementById('sortSelect');
+      const sort = sortSelect ? sortSelect.value : 'featured';
+      
+      initProductGrid(category, sort);
+      
+      // Update section title
+      const title = document.querySelector('.section-title');
+      const categoryNames = {
+        all: 'Featured Pieces',
+        dresses: 'Dresses',
+        tops: 'Tops',
+        bottoms: 'Bottoms',
+        outerwear: 'Outerwear',
+        blazers: 'Blazers',
+        lingerie: 'Lingerie'
+      };
+      if (title) title.textContent = categoryNames[category] || 'Featured Pieces';
+    }
+
+    // Sort products
+    function sortProducts(value) {
+      const activeCategory = document.querySelector('.category-tab.active');
+      const category = activeCategory ? activeCategory.dataset.category : 'all';
+      initProductGrid(category, value);
+    }
+
+    // Initialize with all products
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => initProductGrid('all', 'featured'), 100);
+    });
+
+    // Nav category links
+    document.querySelectorAll('[data-category]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const category = link.dataset.category;
+        filterProducts(category);
+        
+        // Scroll to products section
+        const section = document.querySelector('.featured-section');
+        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>

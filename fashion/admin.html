@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>linaPoshWear Admin</title>
+  <meta name="description" content="linaPoshWear Admin Dashboard">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body class="admin-body">
+
+  <!-- ===== LOGIN PAGE ===== -->
+  <div class="admin-login" id="loginPage">
+    <div class="login-card">
+      <div class="login-logo">
+        <h1>lina<span>Posh</span>Wear</h1>
+        <p>Admin Dashboard</p>
+      </div>
+      <div class="login-error" id="loginError"></div>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" placeholder="Enter username" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="login-btn">Sign In</button>
+      </form>
+      <div style="text-align:center;margin-top:20px;">
+        <a href="index.html" style="font-size:0.8rem;color:var(--dark-light);">← Back to Storefront</a>
+      </div>
+      <div style="text-align:center;margin-top:10px;font-size:0.7rem;color:var(--medium-grey);">
+        Demo: admin / lina123
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN DASHBOARD ===== -->
+  <div class="admin-layout" id="adminLayout" style="display:none;">
+
+    <!-- Mobile overlay -->
+    <div class="mobile-menu-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-logo">
+        <h2>lina<span>Posh</span>Wear</h2>
+        <p>Admin Panel</p>
+      </div>
+
+      <div class="nav-item active" data-panel="dashboard">
+        <i class="fas fa-chart-pie"></i> Dashboard
+      </div>
+      <div class="nav-item" data-panel="products">
+        <i class="fas fa-box"></i> Products
+      </div>
+      <div class="nav-item" data-panel="add-product">
+        <i class="fas fa-plus-circle"></i> Add Product
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="index.html" target="_blank"><i class="fas fa-external-link-alt"></i> View Storefront</a>
+        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+      <!-- ===== DASHBOARD PANEL ===== -->
+      <div class="admin-panel" id="panel-dashboard">
+        <div class="admin-header">
+          <h1>Dashboard</h1>
+          <div class="admin-actions">
+            <button class="admin-btn admin-btn-secondary" onclick="window.open('index.html','_blank')">
+              <i class="fas fa-external-link-alt"></i> View Store
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon products">
+                <i class="fas fa-box"></i>
+              </div>
+            </div>
+            <div class="stat-number" id="statTotalProducts">0</div>
+            <div class="stat-label">Total Products</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon orders">
+                <i class="fas fa-check-circle"></i>
+              </div>
+            </div>
+            <div class="stat-number" id="statInStock">0</div>
+            <div class="stat-label">In Stock</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon customers">
+                <i class="fas fa-tag"></i>
+              </div>
+            </div>
+            <div class="stat-number" id="statOnSale">0</div>
+            <div class="stat-label">On Sale</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon revenue">
+                <i class="fas fa-dollar-sign"></i>
+              </div>
+            </div>
+            <div class="stat-number" id="statTotalRevenue">₵0</div>
+            <div class="stat-label">Total Value</div>
+          </div>
+        </div>
+
+        <!-- Dashboard overview doesn't need a full product table (see Products panel) -->
+      </div>
+
+      <!-- ===== PRODUCTS PANEL ===== -->
+      <div class="admin-panel" id="panel-products" style="display:none;">
+        <div class="admin-header">
+          <h1>Manage Products</h1>
+          <div class="admin-actions">
+            <button class="admin-btn admin-btn-primary" onclick="navigateTo('add-product')">
+              <i class="fas fa-plus"></i> Add New
+            </button>
+            <button class="admin-btn admin-btn-secondary" onclick="exportProducts()">
+              <i class="fas fa-download"></i> Export
+            </button>
+          </div>
+        </div>
+
+        <p style="color:var(--dark-light);margin-bottom:20px;font-size:0.9rem;">
+          Manage your product catalog. Add, edit, or remove items from the storefront.
+        </p>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="productsTable">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Type</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== ADD PRODUCT PANEL ===== -->
+      <div class="admin-panel" id="panel-add-product" style="display:none;">
+        <div class="admin-header">
+          <h1>Add New Product</h1>
+          <div class="admin-actions">
+            <button class="admin-btn admin-btn-secondary" onclick="navigateTo('products')">
+              <i class="fas fa-arrow-left"></i> Back to Products
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap" style="padding:30px;">
+          <form id="addProductForm">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="addName">Product Name *</label>
+                <input type="text" id="addName" placeholder="e.g., Luxe Velvet Blazer" required>
+              </div>
+
+              <div class="form-group">
+                <label for="addPrice">Price * (GHS)</label>
+                <input type="number" id="addPrice" step="0.01" min="0" placeholder="189.99" required>
+              </div>
+
+              <div class="form-group">
+                <label for="addOriginalPrice">Original Price (GHS)</label>
+                <input type="number" id="addOriginalPrice" step="0.01" min="0" placeholder="249.99 (leave blank if no sale)">
+                <div class="form-help">Leave blank if item is not on sale</div>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="addCategory">Category *</label>
+                <select id="addCategory" required>
+                  <option value="dresses">Dresses</option>
+                  <option value="tops">Tops</option>
+                  <option value="bottoms">Bottoms</option>
+                  <option value="outerwear">Outerwear</option>
+                  <option value="blazers">Blazers</option>
+                  <option value="lingerie">Lingerie</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="addDescription">Description</label>
+                <textarea id="addDescription" placeholder="Describe the product in detail..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="addSizes">Sizes (comma separated)</label>
+                <input type="text" id="addSizes" placeholder="XS, S, M, L, XL">
+              </div>
+
+              <div class="form-group">
+                <label for="addColors">Colors (comma separated)</label>
+                <input type="text" id="addColors" placeholder="Black, Navy, Burgundy">
+              </div>
+
+              <div class="form-group full-width">
+                <label for="addImages">Image URLs (one per line)</label>
+                <textarea id="addImages" rows="3" placeholder="https://images.unsplash.com/photo-..."></textarea>
+                <div class="form-help">Use high-quality image URLs. First image is the main image.</div>
+                <div class="image-preview-container" id="addImagePreview"></div>
+              </div>
+
+              <div class="form-group full-width">
+                <div class="checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="addInStock" checked> In Stock
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="addFeatured"> Featured Product
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="addIsNew"> New Arrival
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="admin-btn admin-btn-secondary" onclick="navigateTo('products')">Cancel</button>
+              <button type="submit" class="admin-btn admin-btn-primary">
+                <i class="fas fa-plus"></i> Add Product
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== ADD PRODUCT MODAL (for use from dashboard quick-add) ===== -->
+  <div class="admin-modal-overlay" id="addModal">
+    <div class="admin-modal">
+      <div class="modal-header">
+        <h2>Quick Add Product</h2>
+        <button class="modal-close" onclick="closeAddModal()">&times;</button>
+      </div>
+      <form id="addProductFormModal">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Product Name *</label>
+            <input type="text" id="addNameModal" placeholder="e.g., Luxe Velvet Blazer" required>
+          </div>
+          <div class="form-group">
+            <label>Price * (GHS)</label>
+            <input type="number" id="addPriceModal" step="0.01" min="0" placeholder="189.99" required>
+          </div>
+          <div class="form-group">
+            <label>Original Price (GHS)</label>
+            <input type="number" id="addOriginalPriceModal" step="0.01" min="0" placeholder="249.99">
+          </div>
+          <div class="form-group full-width">
+            <label>Category *</label>
+            <select id="addCategoryModal" required>
+              <option value="dresses">Dresses</option>
+              <option value="tops">Tops</option>
+              <option value="bottoms">Bottoms</option>
+              <option value="outerwear">Outerwear</option>
+              <option value="blazers">Blazers</option>
+              <option value="lingerie">Lingerie</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label>Description</label>
+            <textarea id="addDescriptionModal" placeholder="Describe the product..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Sizes (comma separated)</label>
+            <input type="text" id="addSizesModal" placeholder="XS, S, M, L, XL">
+          </div>
+          <div class="form-group">
+            <label>Colors (comma separated)</label>
+            <input type="text" id="addColorsModal" placeholder="Black, Navy, Burgundy">
+          </div>
+          <div class="form-group full-width">
+            <label>Image URLs (one per line)</label>
+            <textarea id="addImagesModal" rows="3" placeholder="https://..."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <div class="checkbox-group">
+              <label class="checkbox-label"><input type="checkbox" id="addInStockModal" checked> In Stock</label>
+              <label class="checkbox-label"><input type="checkbox" id="addFeaturedModal"> Featured</label>
+              <label class="checkbox-label"><input type="checkbox" id="addIsNewModal"> New Arrival</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="admin-btn admin-btn-secondary" onclick="closeAddModal()">Cancel</button>
+          <button type="submit" class="admin-btn admin-btn-primary"><i class="fas fa-plus"></i> Add Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== EDIT PRODUCT MODAL ===== -->
+  <div class="admin-modal-overlay" id="editModal">
+    <div class="admin-modal">
+      <div class="modal-header">
+        <h2>Edit Product</h2>
+        <button class="modal-close" onclick="closeEditModal()">&times;</button>
+      </div>
+      <form id="editProductForm">
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Product Name *</label>
+            <input type="text" id="editName" required>
+          </div>
+          <div class="form-group">
+            <label>Price * (GHS)</label>
+            <input type="number" id="editPrice" step="0.01" min="0" required>
+          </div>
+          <div class="form-group">
+            <label>Original Price (GHS)</label>
+            <input type="number" id="editOriginalPrice" step="0.01" min="0">
+          </div>
+          <div class="form-group full-width">
+            <label>Category *</label>
+            <select id="editCategory" required>
+              <option value="dresses">Dresses</option>
+              <option value="tops">Tops</option>
+              <option value="bottoms">Bottoms</option>
+              <option value="outerwear">Outerwear</option>
+              <option value="blazers">Blazers</option>
+              <option value="lingerie">Lingerie</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label>Description</label>
+            <textarea id="editDescription"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Sizes (comma separated)</label>
+            <input type="text" id="editSizes">
+          </div>
+          <div class="form-group">
+            <label>Colors (comma separated)</label>
+            <input type="text" id="editColors">
+          </div>
+          <div class="form-group full-width">
+            <label>Image URLs (one per line)</label>
+            <textarea id="editImages" rows="3"></textarea>
+            <div class="image-preview-container" id="editImagePreview"></div>
+          </div>
+          <div class="form-group full-width">
+            <div class="checkbox-group">
+              <label class="checkbox-label"><input type="checkbox" id="editInStock"> In Stock</label>
+              <label class="checkbox-label"><input type="checkbox" id="editFeatured"> Featured</label>
+              <label class="checkbox-label"><input type="checkbox" id="editIsNew"> New Arrival</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="admin-btn admin-btn-secondary" onclick="closeEditModal()">Cancel</button>
+          <button type="submit" class="admin-btn admin-btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN TOAST CONTAINER ===== -->
+  <div class="toast-container-admin"></div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

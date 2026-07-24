@@ -1,0 +1,4 @@
+# Chemistry-related files (not part of linawear project)
+*.xlsx
+generate_chemistry_excel.py
+Generate_Excel.bat
